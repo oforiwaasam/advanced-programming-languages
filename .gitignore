@@ -15,3 +15,7 @@ ride_sharing
 # OS/editor cruft
 .DS_Store
 *.swp
+
+# File outputs
+*.log
+*.txt
