@@ -136,8 +136,9 @@ int main(int argc, char *argv[]) {
     if (freq == 1)
         puts("Mode:    none (every value occurs once)");
     else {
-        print_array("Mode:    ", modes, mode_count);
-        printf("         (each appears %zu times)\n", freq);
+        printf("Mode:    [");
+        for (size_t i = 0; i < mode_count; i++) printf(i ? ", %d" : "%d", modes[i]);
+        printf("] (each appears %zu times)\n", freq);
     }
     printf("Std dev: %.2f\n", calc_std_dev(data, n, mean));
     printf("Range:   %d to %d\n", data[0], data[n - 1]);

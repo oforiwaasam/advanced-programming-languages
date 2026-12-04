@@ -2,6 +2,7 @@
 type_demo
 closures
 ride_sharing
+stats
 *.exe
 *.out
 
@@ -11,6 +12,12 @@ ride_sharing
 
 # Java
 *.class
+
+# OCaml
+*.cmi
+*.cmo
+*.cmx
+stats_ml
 
 # OS/editor cruft
 .DS_Store
