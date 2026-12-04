@@ -3,6 +3,7 @@ type_demo
 closures
 ride_sharing
 stats
+stats_ml
 *.exe
 *.out
 
@@ -13,11 +14,10 @@ stats
 # Java
 *.class
 
-# OCaml
+# OCaml build artifacts
 *.cmi
 *.cmo
 *.cmx
-stats_ml
 
 # OS/editor cruft
 .DS_Store
