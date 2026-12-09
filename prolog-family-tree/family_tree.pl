@@ -89,11 +89,14 @@ ancestor_at(X, Y, N) :-
 % grandparent(X, Y): X is a grandparent of Y (2 generations up)
 grandparent(X, Y) :- ancestor_at(X, Y, 2).
 
-% sibling(X, Y): X and Y share at least one parent and are different people
+% sibling(X, Y): X and Y share at least one parent and are different people.
+% The \+ clause keeps only the alphabetically first shared parent, so a pair
+% with two shared parents is proven once, not twice (no duplicate solutions).
 sibling(X, Y) :-
     parent(P, X),
     parent(P, Y),
-    X \= Y.
+    X \= Y,
+    \+ ( parent(Q, X), parent(Q, Y), Q @< P ).
 
 % cousin(X, Y): a parent of X and a parent of Y are siblings
 cousin(X, Y) :-
